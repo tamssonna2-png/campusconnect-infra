@@ -1,0 +1,7 @@
+services:
+  eureka-server:
+    build:
+      network: host
+  config-server:
+    build:
+      network: host
