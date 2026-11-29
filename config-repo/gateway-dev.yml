@@ -5,6 +5,12 @@ spring:
   cloud:
     gateway:
       routes:
+        - id: auth-health
+          uri: lb://auth-service
+          predicates:
+            - Path=/auth/health
+          filters:
+            - StripPrefix=1
         - id: auth-service
           uri: lb://auth-service
           predicates:
