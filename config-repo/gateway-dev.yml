@@ -19,3 +19,7 @@ spring:
           uri: lb://student-service
           predicates:
             - Path=/students/**
+        - id: enrollment-service
+          uri: https://service-enroulement.onrender.com
+          predicates:
+            - Path=/api/enrollments/**
