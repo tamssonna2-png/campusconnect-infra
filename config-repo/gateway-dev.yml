@@ -23,3 +23,7 @@ spring:
           uri: https://service-enroulement.onrender.com
           predicates:
             - Path=/api/enrollments/**
+        - id: course-service
+          uri: https://course-service-kr4e.onrender.com
+          predicates:
+            - Path=/api/v1/courses/**
