@@ -27,3 +27,9 @@ spring:
           uri: https://course-service-kr4e.onrender.com
           predicates:
             - Path=/api/v1/courses/**
+        - id: student-service-api-alias
+          uri: lb://student-service
+          predicates:
+            - Path=/api/students/**
+          filters:
+            - RewritePath=/api/students/(?<segment>.*), /students/${segment}
