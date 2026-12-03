@@ -1,0 +1,161 @@
+{
+  "info": {
+    "name": "CampusConnect API (Gateway)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "BASE_URL",
+      "value": "https://campus-gateway-rusq.onrender.com",
+      "type": "string"
+    },
+    {
+      "key": "TOKEN",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "STUDENT_ID",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Health Check",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{BASE_URL}}/auth/health"
+          }
+        },
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"etudiant.test@example.com\",\n  \"password\": \"TestPassword123!\",\n  \"first_name\": \"Prenom\",\n  \"last_name\": \"Nom\"\n}"
+            },
+            "url": "{{BASE_URL}}/auth/register"
+          }
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "const token = data.access_token || data.token;",
+                  "if (token) {",
+                  "  pm.collectionVariables.set('TOKEN', token);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"etudiant.test@example.com\",\n  \"password\": \"TestPassword123!\"\n}"
+            },
+            "url": "{{BASE_URL}}/auth/login"
+          }
+        },
+        {
+          "name": "Me (Current User)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Authorization",
+                "value": "Bearer {{TOKEN}}"
+              }
+            ],
+            "url": "{{BASE_URL}}/auth/me"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "List Students",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{BASE_URL}}/students"
+          }
+        },
+        {
+          "name": "Create Student",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "const data = pm.response.json();",
+                  "const id = data.students_id || data.id;",
+                  "if (id) {",
+                  "  pm.collectionVariables.set('STUDENT_ID', id);",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user_id\": \"24269769-f675-4b82-b916-647b8036e88a\",\n  \"matricule\": \"26GW0001\",\n  \"first_name\": \"Prenom\",\n  \"last_name\": \"Nom\",\n  \"department\": \"Genie Logiciel\",\n  \"level\": \"M1\"\n}"
+            },
+            "url": "{{BASE_URL}}/students"
+          }
+        },
+        {
+          "name": "Get Student by ID",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{BASE_URL}}/students/{{STUDENT_ID}}"
+          }
+        },
+        {
+          "name": "Delete Student by ID",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{BASE_URL}}/students/{{STUDENT_ID}}"
+          }
+        }
+      ]
+    }
+  ]
+}

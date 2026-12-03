@@ -1,0 +1,20 @@
+{
+  "render_services": {
+    "gateway_url": "https://campus-gateway-rusq.onrender.com",
+    "enrollment_service_url": "https://service-enroulement.onrender.com",
+    "course_service_url": "https://course-service-kr4e.onrender.com",
+    "auth_service_url": "https://campus-auth-service-9a50.onrender.com",
+    "student_service_url": "https://campus-student-service.onrender.com"
+  },
+  "deployment_notes": {
+    "entry_point": "Utiliser gateway_url comme point d'entrée principal pour le frontend",
+    "cold_start": "Un service Render inactif peut renvoyer un 503 temporaire le temps de se réveiller",
+    "course_seats_note": "Les routes ajoutées sur course-service pour la disponibilité et la réservation de places utilisent un compteur en mémoire (remis à zéro si le service redémarre ou redéploie)"
+  },
+  "test_ids": {
+    "user_id": "3eada684-1081-4fe4-9ca8-7e6d2663249b",
+    "student_id": "1757243b-181f-4def-96fd-8f76df80ed87",
+    "course_id": "c080c098-c97f-4617-bc8b-f5f198f88eb8",
+    "academic_year": "2026-2027"
+  }
+}
