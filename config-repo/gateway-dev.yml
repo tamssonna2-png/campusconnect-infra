@@ -33,3 +33,7 @@ spring:
             - Path=/api/students/**
           filters:
             - RewritePath=/api/students/(?<segment>.*), /students/${segment}
+        - id: timetable-service
+          uri: https://timetable-gkqa.onrender.com
+          predicates:
+            - Path=/api/timetable/**
