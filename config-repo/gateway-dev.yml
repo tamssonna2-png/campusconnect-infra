@@ -16,7 +16,7 @@ spring:
           predicates:
             - Path=/auth/**
         - id: student-service
-          uri: lb://student-service
+          uri: https://campus-auth-service-9a50.onrender.com/
           predicates:
             - Path=/students/**
         - id: enrollment-service
@@ -28,7 +28,7 @@ spring:
           predicates:
             - Path=/api/v1/courses/**
         - id: student-service-api-alias
-          uri: lb://student-service
+          uri: https://campus-student-service.onrender.com
           predicates:
             - Path=/api/students/**
           filters:
@@ -38,6 +38,6 @@ spring:
           predicates:
             - Path=/api/timetable/**
         - id: notification-service
-          uri: https://<TON-SERVICE-NOTIFICATION>.onrender.com
+          uri: https://campusconnect-notification-service.onrender.com
           predicates:
             - Path=/api/notifications/**
