@@ -37,3 +37,7 @@ spring:
           uri: https://timetable-gkqa.onrender.com
           predicates:
             - Path=/api/timetable/**
+        - id: notification-service
+          uri: https://<TON-SERVICE-NOTIFICATION>.onrender.com
+          predicates:
+            - Path=/api/notifications/**
